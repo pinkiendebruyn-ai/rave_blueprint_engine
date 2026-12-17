@@ -232,58 +232,74 @@
   },
   "era_presets": {
     "proto_trance": {
-      "bpm": 140,
-      "root_key": "F Minor",
-      "scales": [
-        "Minor_Pentatonic",
-        "Aeolian"
+      "bpm": 138,
+      "root_key": "Dorian",
+      "scale": "Dorian",
+      "swing": 0.5,
+      "target_syncopation": 0.22,
+      "features": [
+        "trance_gate_chops",
+        "parallel_sampler_planning"
       ]
     },
     "uk_hardcore": {
-      "bpm": 174,
-      "root_key": "A Minor",
-      "scales": [
-        "Minor_Pentatonic",
-        "Dorian"
+      "bpm": 158,
+      "root_key": "Dorian",
+      "scale": "Dorian",
+      "swing": 0.54,
+      "target_syncopation": 0.48,
+      "features": [
+        "parallel_sampler_planning"
       ]
     },
     "dark_jungle": {
-      "bpm": 174,
-      "root_key": "D Minor",
-      "scales": [
-        "Dorian",
-        "Phrygian"
+      "bpm": 170,
+      "root_key": "Phrygian",
+      "scale": "Phrygian",
+      "swing": 0.53,
+      "target_syncopation": 0.62,
+      "features": [
+        "jungle_gap_bloom",
+        "tape_brake_turnarounds"
       ]
     },
     "dutch_gabber": {
-      "bpm": 180,
-      "root_key": "F Minor",
-      "scales": [
-        "Harmonic_Minor",
-        "Locrian"
+      "bpm": 175,
+      "root_key": "Locrian",
+      "scale": "Locrian",
+      "swing": 0.5,
+      "target_syncopation": 0.18,
+      "features": [
+        "parallel_sampler_planning",
+        "tape_brake_turnarounds"
       ]
     },
     "belgian_hoover": {
-      "bpm": 132,
-      "root_key": "A Minor",
-      "scales": [
-        "Dorian"
+      "bpm": 145,
+      "root_key": "PhrygianDominant",
+      "scale": "Dorian",
+      "swing": 0.5,
+      "target_syncopation": 0.3,
+      "features": [
+        "reese_detune_drift",
+        "neapolitan_bII_cadence"
       ]
     },
     "detroit_acid": {
-      "bpm": 132,
-      "root_key": "C Minor",
-      "scales": [
-        "Minor_Pentatonic"
-      ]
+      "bpm": 128,
+      "root_key": "MinorPentatonic",
+      "scale": "Minor_Pentatonic",
+      "swing": 0.56,
+      "target_syncopation": 0.42,
+      "features": []
     },
     "goa_carnival": {
-      "bpm": 150,
-      "root_key": "D Minor",
-      "scales": [
-        "Dorian",
-        "Aeolian"
-      ]
+      "bpm": 144,
+      "root_key": "HungarianMinor",
+      "scale": "Harmonic_Minor",
+      "swing": 0.5,
+      "target_syncopation": 0.28,
+      "features": []
     }
   },
   "trajectory_rules": [
