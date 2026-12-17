@@ -147,7 +147,7 @@ def build_blueprint(total_bars, bpm=170, seed=42, root_key="F Minor",
     # pattern bank: one pattern per channel (16 steps), drums use GM map
     pattern_bank = {}
     if era is not None:
-        preset = load_presets()[era]
+        preset = get_preset(era)
         for key, patch in preset.get("init_patches", {}).items():
             for ch in channels:
                 if ch["id"] == key:
@@ -231,15 +231,28 @@ def load_presets():
         return json.load(f)["era_presets"]
 
 
+def get_preset(era):
+    """Return the preset for an era name (with or without the 'preset_' prefix)."""
+    presets = load_presets()
+    if era in presets:
+        return presets[era]
+    for k, v in presets.items():
+        if k == "preset_" + era:
+            return v
+    raise KeyError("unknown era preset: %s" % era)
+
+
 def resolve_progressions(era, seed=0, harmonic_complexity=None):
     """Select the opening progression from the era's preferred_progression_pool
     using the seed; switch to a secondary progression in Act II / Breakdowns
     when harmonic_complexity is WUNDT_SWEET_SPOT or PROGRESSIVE_SHIFT."""
-    preset = load_presets()[era]
+    preset = get_preset(era)
     pool = preset["preferred_progression_pool"]
-    opening = pool[seed % len(pool)]
+    import random
+    rng = random.Random(seed)
+    opening = rng.choice(pool)
     if harmonic_complexity in ("WUNDT_SWEET_SPOT", "PROGRESSIVE_SHIFT"):
-        secondary = pool[(seed + 1) % len(pool)]
+        secondary = random.Random(seed + 1).choice(pool)
         return opening, secondary
     return opening, None
 

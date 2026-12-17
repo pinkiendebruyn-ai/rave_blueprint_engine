@@ -178,13 +178,13 @@ def test_era_preset_progression_selection():
     from engine.arranger import load_presets, resolve_progressions
     presets = load_presets()
     for era in presets:
-        res = on_button_click("preset_" + era, {"total_bars": 64, "seed": 0})
+        res = on_button_click(era, {"total_bars": 64, "seed": 0})
         assert res["era"] == era
         assert res["bpm"] == presets[era]["bpm"]
         assert res["progression"] in presets[era]["preferred_progression_pool"]
         assert res["init_patches"] == presets[era]["init_patches"]
     # seed variation selects varying progressions from the pool
-    era = "proto_trance"
+    era = "preset_proto_trance"
     pool = presets[era]["preferred_progression_pool"]
     picks = {resolve_progressions(era, s)[0] for s in range(4)}
     assert picks <= set(pool)
@@ -196,6 +196,31 @@ def test_era_preset_progression_selection():
 def test_preset_init_patches_applied_to_blueprint():
     from engine.arranger import build_blueprint
     bp = build_blueprint(64, era="uk_hardcore")
-    ch = [c for c in bp["channels"] if c["id"] == "ch_acid_main"][0]
-    assert ch["init_patch"]["cutoff"] == 2500.0
-    assert ch["init_patch"]["res"] == 0.6
+    ch = [c for c in bp["channels"] if c["id"] == "ch_sub"][0]
+    assert ch["init_patch"]["cutoff"] == 180.0
+    assert ch["init_patch"]["sustain"] == 0.90
+
+
+def test_era_preset_definitions_valid():
+    import json
+    lib = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       "..", "configs", "modal_rave_library.json")))
+    registry = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                            "..", "configs", "synth_registry.json")))
+    channel_ids = set(registry["channel_routing"].keys())
+    effect_names = set(registry["effects"].keys())
+    progressions = set(str(x) for x in lib["progressions"])
+    required = {"label", "genre", "bpm", "default_scale", "preferred_progression_pool",
+                "harmonic_complexity", "swing", "target_syncopation", "bass_follow_mode",
+                "acid_density", "rhythm_grid_filter", "tricks", "init_patches"}
+    assert set(lib["era_presets"].keys()) == {
+        "preset_proto_trance", "preset_uk_hardcore", "preset_dark_jungle",
+        "preset_dutch_gabber", "preset_belgian_hoover", "preset_detroit_acid",
+        "preset_goa_carnival"}
+    for era, preset in lib["era_presets"].items():
+        assert required <= set(preset.keys()), era
+        assert 3 <= len(preset["preferred_progression_pool"]) <= 4
+        for pid in preset["preferred_progression_pool"]:
+            assert pid in progressions, (era, pid)
+        for key in preset["init_patches"]:
+            assert key in channel_ids or key in effect_names, (era, key)
