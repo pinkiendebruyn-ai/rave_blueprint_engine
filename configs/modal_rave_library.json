@@ -1,0 +1,294 @@
+{
+  "scales": [
+    {
+      "name": "Ionian",
+      "intervals": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "name": "Dorian",
+      "intervals": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Phrygian",
+      "intervals": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "name": "Lydian",
+      "intervals": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+      ]
+    },
+    {
+      "name": "Mixolydian",
+      "intervals": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Aeolian",
+      "intervals": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "name": "Locrian",
+      "intervals": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "name": "Major_Pentatonic",
+      "intervals": [
+        0,
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "name": "Minor_Pentatonic",
+      "intervals": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "name": "Dorian_Pentatonic",
+      "intervals": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "Lydian_Pentatonic",
+      "intervals": [
+        0,
+        2,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Harmonic_Minor",
+      "intervals": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        11
+      ]
+    }
+  ],
+  "progressions": [
+    [
+      "1",
+      "5",
+      "6",
+      "3"
+    ],
+    [
+      "1",
+      "4",
+      "5",
+      "6"
+    ],
+    [
+      "1",
+      "6",
+      "2",
+      "7"
+    ],
+    [
+      "1",
+      "5",
+      "4",
+      "3"
+    ],
+    [
+      "1",
+      "4",
+      "6",
+      "2"
+    ],
+    [
+      "1",
+      "6",
+      "5",
+      "4"
+    ],
+    [
+      "1",
+      "5",
+      "3",
+      "6"
+    ],
+    [
+      "1",
+      "3",
+      "6",
+      "4"
+    ],
+    [
+      "1",
+      "4",
+      "2",
+      "5"
+    ],
+    [
+      "1",
+      "5",
+      "2",
+      "4"
+    ],
+    [
+      "1",
+      "2",
+      "5",
+      "6"
+    ],
+    [
+      "1",
+      "6",
+      "4",
+      "5"
+    ]
+  ],
+  "camelot_key_map": {
+    "C Minor": "0A",
+    "D Minor": "2A",
+    "A Minor": "3A",
+    "E Minor": "4A",
+    "B Minor": "5A",
+    "F# Minor": "6A",
+    "C# Minor": "7A",
+    "G Minor": "1A",
+    "F Minor": "4A",
+    "C Major": "1A",
+    "D Major": "3A",
+    "A Major": "4A",
+    "E Major": "5A",
+    "B Major": "6A",
+    "F# Major": "7A",
+    "C# Major": "8A",
+    "F Major": "9A"
+  },
+  "era_presets": {
+    "proto_trance": {
+      "bpm": 140,
+      "root_key": "F Minor",
+      "scales": [
+        "Minor_Pentatonic",
+        "Aeolian"
+      ]
+    },
+    "uk_hardcore": {
+      "bpm": 174,
+      "root_key": "A Minor",
+      "scales": [
+        "Minor_Pentatonic",
+        "Dorian"
+      ]
+    },
+    "dark_jungle": {
+      "bpm": 174,
+      "root_key": "D Minor",
+      "scales": [
+        "Dorian",
+        "Phrygian"
+      ]
+    },
+    "dutch_gabber": {
+      "bpm": 180,
+      "root_key": "F Minor",
+      "scales": [
+        "Harmonic_Minor",
+        "Locrian"
+      ]
+    },
+    "belgian_hoover": {
+      "bpm": 132,
+      "root_key": "A Minor",
+      "scales": [
+        "Dorian"
+      ]
+    },
+    "detroit_acid": {
+      "bpm": 132,
+      "root_key": "C Minor",
+      "scales": [
+        "Minor_Pentatonic"
+      ]
+    },
+    "goa_carnival": {
+      "bpm": 150,
+      "root_key": "D Minor",
+      "scales": [
+        "Dorian",
+        "Aeolian"
+      ]
+    }
+  },
+  "trajectory_rules": [
+    "cross_act_trajectory: evolve energy arc across acts via sin phase shift",
+    "buildup_convergence: measure onset convergence before peak",
+    "pre_drop_breath: insert a breath bar before each drop"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0-studio",
+  "shared_instrument_params": {
+    "volume":  { "xml_attr": "volume",  "cc": 7,  "min": 0.0,  "max": 2.0,     "default": 1.0 },
+    "detune":  { "xml_attr": "detune",  "cc": 21, "min": -24.0,"max": 24.0,    "default": 0.0 },
+    "width":   { "xml_attr": "width",   "cc": 22, "min": 0.0,  "max": 1.0,     "default": 0.5 },
+    "cutoff":  { "xml_attr": "cutoff",  "cc": 74, "min": 20.0, "max": 20000.0, "default": 20000.0 },
+    "res":     { "xml_attr": "res",     "cc": 71, "min": 0.0,  "max": 1.0,     "default": 0.7 },
+    "env_amt": { "xml_attr": "env_amt", "cc": 24, "min": 0.0,  "max": 2.0,     "default": 1.0 },
+    "drive":   { "xml_attr": "drive",   "cc": 25, "min": 0.0,  "max": 2.0,     "default": 0.0 },
+    "attack":  { "xml_attr": "attack",  "cc": 73, "min": 1.0,  "max": 1000.0,  "default": 10.0 },
+    "decay":   { "xml_attr": "decay",   "cc": 75, "min": 1.0,  "max": 2000.0,  "default": 100.0 },
+    "sustain": { "xml_attr": "sustain", "cc": 70, "min": 0.0,  "max": 1.0,     "default": 0.7 },
+    "release": { "xml_attr": "release", "cc": 72, "min": 1.0,  "max": 3000.0,  "default": 200.0 }
+  },
+  "channel_routing": {
+    "ch_acid_main":  { "plugin": "AnalogPoly",       "midi_channel": 0 },
+    "ch_acid_grimy": { "plugin": "WaveMorph",        "midi_channel": 1 },
+    "ch_sub":        { "plugin": "Bass808",          "midi_channel": 2 },
+    "ch_rave_stab":  { "plugin": "PolyFM",           "midi_channel": 3 },
+    "ch_melody":     { "plugin": "SuperSawPro",      "midi_channel": 4 },
+    "ch_pads":       { "plugin": "ChordPadEnsemble", "midi_channel": 5 },
+    "ch_fx":         { "plugin": "MultiSampler",     "midi_channel": 6 },
+    "ch_drums":      { "plugin": "DrumPadRack",      "midi_channel": 9 }
+  },
+  "drum_gm_map": {
+    "boof_shot": 35, "kick": 36, "rimshot": 37, "snare": 38, "clap": 39,
+    "tom_low": 41, "hihat": 42, "tom_mid": 45, "open_hihat": 46, "tom_high": 48, "ride": 51
+  },
+  "effects": {
+    "AcidShaper": {
+      "params": {
+        "cutoff":   { "xml_attr": "cutoff",   "cc": 80, "min": 20.0, "max": 20000.0, "default": 2000.0 },
+        "res_peak": { "xml_attr": "res_peak", "cc": 81, "min": 0.0,  "max": 2.0,     "default": 0.5 },
+        "drive":    { "xml_attr": "drive",    "cc": 82, "min": 0.0,  "max": 5.0,     "default": 0.5 },
+        "wavefold": { "xml_attr": "wavefold", "cc": 83, "min": 0.0,  "max": 1.0,     "default": 0.2 },
+        "mix":      { "xml_attr": "mix",      "cc": 84, "min": 0.0,  "max": 100.0,   "default": 100.0 }
+      }
+    },
+    "SubTightener": {
+      "params": {
+        "mono_hz": { "xml_attr": "mono_hz", "cc": 85, "min": 40.0, "max": 250.0, "default": 120.0 },
+        "punch":   { "xml_attr": "punch",   "cc": 86, "min": 0.0,  "max": 2.0,     "default": 0.5 },
+        "mud_cut": { "xml_attr": "mud_cut", "cc": 87, "min": 0.0,  "max": 1.0,     "default": 0.3 },
+        "mix":     { "xml_attr": "mix",     "cc": 88, "min": 0.0,  "max": 100.0, "default": 100.0 }
+      }
+    },
+    "RavePump": {
+      "params": {
+        "depth":        { "xml_attr": "depth",        "cc": 89, "min": 0.0,  "max": 1.0,    "default": 0.65 },
+        "shape":        { "xml_attr": "shape",        "cc": 90, "min": 0.0,  "max": 1.0,    "default": 0.5 },
+        "sync_div":     { "xml_attr": "sync_div",     "cc": 91, "min": 1,    "max": 16,     "default": 4 },
+        "attack_ms":    { "xml_attr": "attack_ms",    "cc": 92, "min": 1.0,  "max": 200.0,  "default": 10.0 },
+        "release_ms":   { "xml_attr": "release_ms",   "cc": 93, "min": 10.0, "max": 1000.0, "default": 180.0 },
+        "sidechain_ch": { "xml_attr": "sidechain_ch", "cc": 94, "min": 0,    "max": 64,     "default": 0 },
+        "mix":          { "xml_attr": "mix",          "cc": 95, "min": 0.0,  "max": 100.0,  "default": 100.0 }
+      }
+    },
+    "CosmicHall": {
+      "params": {
+        "size":          { "xml_attr": "size",          "cc": 96,  "min": 0.0,  "max": 1.0,    "default": 0.75 },
+        "decay":         { "xml_attr": "decay",         "cc": 97,  "min": 0.1,  "max": 20.0,   "default": 4.5 },
+        "shimmer":       { "xml_attr": "shimmer",       "cc": 98,  "min": 0.0,  "max": 1.0,    "default": 0.30 },
+        "shimmer_pitch": { "xml_attr": "shimmer_pitch", "cc": 99,  "min": -12,  "max": 24,     "default": 12 },
+        "predelay":      { "xml_attr": "predelay",      "cc": 100, "min": 0.0,  "max": 250.0,  "default": 25.0 },
+        "damp":          { "xml_attr": "damp",          "cc": 101, "min": 0.0,  "max": 1.0,    "default": 0.40 },
+        "freeze":        { "xml_attr": "freeze",        "cc": 102, "min": 0,    "max": 1,      "default": 0 },
+        "mix":           { "xml_attr": "mix",           "cc": 103, "min": 0.0,  "max": 100.0,  "default": 30.0 }
+      }
+    },
+    "GlitchTape": {
+      "params": {
+        "rate":        { "xml_attr": "rate",        "cc": 104, "min": 1,   "max": 32,    "default": 8 },
+        "brake":       { "xml_attr": "brake",       "cc": 105, "min": 0.0, "max": 1.0,   "default": 0.0 },
+        "brake_speed": { "xml_attr": "brake_speed", "cc": 106, "min": 0.05,"max": 2.0,   "default": 0.5 },
+        "crush":       { "xml_attr": "crush",       "cc": 107, "min": 0.0, "max": 1.0,   "default": 0.0 },
+        "wow":         { "xml_attr": "wow",         "cc": 108, "min": 0.0, "max": 1.0,   "default": 0.1 },
+        "flutter":     { "xml_attr": "flutter",     "cc": 109, "min": 0.0, "max": 1.0,   "default": 0.1 },
+        "mix":         { "xml_attr": "mix",         "cc": 110, "min": 0.0, "max": 100.0, "default": 0.0 }
+      }
+    },
+    "StereoImager": {
+      "params": {
+        "low_width":    { "xml_attr": "low_width",    "cc": 111, "min": 0.0, "max": 2.0,   "default": 0.0 },
+        "mid_width":    { "xml_attr": "mid_width",    "cc": 112, "min": 0.0, "max": 2.0,   "default": 1.0 },
+        "high_width":   { "xml_attr": "high_width",   "cc": 113, "min": 0.0, "max": 2.0,   "default": 1.3 },
+        "mono_bass_hz": { "xml_attr": "mono_bass_hz", "cc": 114, "min": 40.0,"max": 300.0, "default": 120.0 },
+        "haas_ms":      { "xml_attr": "haas_ms",      "cc": 115, "min": 0.0, "max": 30.0,  "default": 0.0 },
+        "mix":          { "xml_attr": "mix",          "cc": 116, "min": 0.0, "max": 100.0, "default": 100.0 }
+      }
+    },
+    "TapeDelay": {
+      "params": {
+        "time_l":    { "xml_attr": "time_l",    "cc": 117, "min": 10.0,  "max": 2000.0, "default": 375.0 },
+        "time_r":    { "xml_attr": "time_r",    "cc": 118, "min": 10.0,  "max": 2000.0, "default": 500.0 },
+        "ping_pong": { "xml_attr": "ping_pong", "cc": 119, "min": 0,     "max": 1,      "default": 1 },
+        "feedback":  { "xml_attr": "feedback",  "cc": 26,  "min": 0.0,   "max": 0.95,   "default": 0.45 },
+        "flutter":   { "xml_attr": "flutter",   "cc": 27,  "min": 0.0,   "max": 1.0,    "default": 0.25 },
+        "tone_hz":   { "xml_attr": "tone_hz",   "cc": 28,  "min": 200.0, "max": 20000.0,"default": 4500.0 },
+        "sat":       { "xml_attr": "sat",       "cc": 29,  "min": 0.0,   "max": 1.0,    "default": 0.20 },
+        "freeze":    { "xml_attr": "freeze",    "cc": 30,  "min": 0,     "max": 1,      "default": 0 },
+        "mix":       { "xml_attr": "mix",       "cc": 31,  "min": 0.0,   "max": 100.0, "default": 25.0 }
+      }
+    }
+  }
+}
