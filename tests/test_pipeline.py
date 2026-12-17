@@ -170,3 +170,32 @@ def test_udp_live_player_and_midi_compile():
 if __name__ == "__main__":
     import pytest
     raise SystemExit(pytest.main([__file__]))
+
+
+# ---------------------------------------------------------------- test 6
+def test_era_preset_progression_selection():
+    from calc_ui.rave_calc_macro import on_button_click
+    from engine.arranger import load_presets, resolve_progressions
+    presets = load_presets()
+    for era in presets:
+        res = on_button_click("preset_" + era, {"total_bars": 64, "seed": 0})
+        assert res["era"] == era
+        assert res["bpm"] == presets[era]["bpm"]
+        assert res["progression"] in presets[era]["preferred_progression_pool"]
+        assert res["init_patches"] == presets[era]["init_patches"]
+    # seed variation selects varying progressions from the pool
+    era = "proto_trance"
+    pool = presets[era]["preferred_progression_pool"]
+    picks = {resolve_progressions(era, s)[0] for s in range(4)}
+    assert picks <= set(pool)
+    assert len(picks) > 1
+    opening, secondary = resolve_progressions(era, 0, "WUNDT_SWEET_SPOT")
+    assert opening in pool and secondary in pool
+
+
+def test_preset_init_patches_applied_to_blueprint():
+    from engine.arranger import build_blueprint
+    bp = build_blueprint(64, era="uk_hardcore")
+    ch = [c for c in bp["channels"] if c["id"] == "ch_acid_main"][0]
+    assert ch["init_patch"]["cutoff"] == 2500.0
+    assert ch["init_patch"]["res"] == 0.6

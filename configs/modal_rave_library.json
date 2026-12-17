@@ -240,7 +240,35 @@
       "features": [
         "trance_gate_chops",
         "parallel_sampler_planning"
-      ]
+      ],
+      "preferred_progression_pool": [
+        "euphoric_anthem_8bar",
+        "andalusian_trance_8bar",
+        "stadium_mixolydian_8bar"
+      ],
+      "bass_follow_mode": "ROOT_FIFTH_GROOVE",
+      "acid_density": 0.65,
+      "rhythm_grid_filter": "ALL_HITS",
+      "harmonic_complexity": "PROGRESSIVE_SHIFT",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 2000.0,
+          "res": 0.7,
+          "drive": 0.5
+        },
+        "ch_sub": {
+          "cutoff": 400.0,
+          "drive": 1.0
+        },
+        "ch_melody": {
+          "cutoff": 8000.0,
+          "width": 0.8
+        },
+        "ch_fx": {
+          "cutoff": 20000.0,
+          "res": 0.9
+        }
+      }
     },
     "uk_hardcore": {
       "bpm": 158,
@@ -250,7 +278,35 @@
       "target_syncopation": 0.48,
       "features": [
         "parallel_sampler_planning"
-      ]
+      ],
+      "preferred_progression_pool": [
+        "belgian_hoover_phrygian_4bar",
+        "darkcore_diminished_4bar",
+        "hypnotic_pedal_drone_8bar"
+      ],
+      "bass_follow_mode": "ROOT_LOCK",
+      "acid_density": 0.8,
+      "rhythm_grid_filter": "STRICT_2STEP_BREAK",
+      "harmonic_complexity": "HYPNOTIC_LOCKED",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 2500.0,
+          "res": 0.6,
+          "drive": 0.4
+        },
+        "ch_sub": {
+          "cutoff": 350.0,
+          "drive": 0.8
+        },
+        "ch_melody": {
+          "cutoff": 6000.0,
+          "width": 0.7
+        },
+        "ch_fx": {
+          "cutoff": 15000.0,
+          "res": 0.85
+        }
+      }
     },
     "dark_jungle": {
       "bpm": 170,
@@ -261,7 +317,35 @@
       "features": [
         "jungle_gap_bloom",
         "tape_brake_turnarounds"
-      ]
+      ],
+      "preferred_progression_pool": [
+        "belgian_hoover_phrygian_4bar",
+        "darkcore_diminished_4bar",
+        "hypnotic_pedal_drone_8bar"
+      ],
+      "bass_follow_mode": "COUNTER_MELODY",
+      "acid_density": 0.7,
+      "rhythm_grid_filter": "ALL_HITS",
+      "harmonic_complexity": "WUNDT_SWEET_SPOT",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 1800.0,
+          "res": 0.75,
+          "drive": 0.3
+        },
+        "ch_sub": {
+          "cutoff": 300.0,
+          "drive": 1.2
+        },
+        "ch_melody": {
+          "cutoff": 9000.0,
+          "width": 0.9
+        },
+        "ch_fx": {
+          "cutoff": 12000.0,
+          "res": 0.8
+        }
+      }
     },
     "dutch_gabber": {
       "bpm": 175,
@@ -272,7 +356,35 @@
       "features": [
         "parallel_sampler_planning",
         "tape_brake_turnarounds"
-      ]
+      ],
+      "preferred_progression_pool": [
+        "euphoric_anthem_8bar",
+        "hypnotic_pedal_drone_8bar",
+        "darkcore_diminished_4bar"
+      ],
+      "bass_follow_mode": "OCTAVE_BOUNCE",
+      "acid_density": 0.9,
+      "rhythm_grid_filter": "ALL_HITS",
+      "harmonic_complexity": "HYPNOTIC_LOCKED",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 2200.0,
+          "res": 0.8,
+          "drive": 0.6
+        },
+        "ch_sub": {
+          "cutoff": 500.0,
+          "drive": 1.0
+        },
+        "ch_melody": {
+          "cutoff": 7000.0,
+          "width": 0.6
+        },
+        "ch_fx": {
+          "cutoff": 18000.0,
+          "res": 0.95
+        }
+      }
     },
     "belgian_hoover": {
       "bpm": 145,
@@ -283,15 +395,71 @@
       "features": [
         "reese_detune_drift",
         "neapolitan_bII_cadence"
-      ]
+      ],
+      "preferred_progression_pool": [
+        "belgian_hoover_phrygian_4bar",
+        "andalusian_trance_8bar",
+        "hypnotic_pedal_drone_8bar"
+      ],
+      "bass_follow_mode": "ROOT_LOCK",
+      "acid_density": 0.6,
+      "rhythm_grid_filter": "STRICT_4X4",
+      "harmonic_complexity": "HYPNOTIC_LOCKED",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 1500.0,
+          "res": 0.65,
+          "drive": 0.2
+        },
+        "ch_sub": {
+          "cutoff": 450.0,
+          "drive": 0.9
+        },
+        "ch_melody": {
+          "cutoff": 5000.0,
+          "width": 0.5
+        },
+        "ch_fx": {
+          "cutoff": 10000.0,
+          "res": 0.7
+        }
+      }
     },
     "detroit_acid": {
       "bpm": 128,
       "root_key": "MinorPentatonic",
-      "scale": "Minor_Pentatonic",
+      "scale": "MinorPentatonic",
       "swing": 0.56,
       "target_syncopation": 0.42,
-      "features": []
+      "features": [],
+      "preferred_progression_pool": [
+        "euphoric_anthem_8bar",
+        "darkcore_diminished_4bar",
+        "stadium_mixolydian_8bar"
+      ],
+      "bass_follow_mode": "ROOT_LOCK",
+      "acid_density": 0.75,
+      "rhythm_grid_filter": "ALL_HITS",
+      "harmonic_complexity": "HYPNOTIC_LOCKED",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 2000.0,
+          "res": 0.7,
+          "drive": 0.5
+        },
+        "ch_sub": {
+          "cutoff": 400.0,
+          "drive": 0.7
+        },
+        "ch_melody": {
+          "cutoff": 8000.0,
+          "width": 0.75
+        },
+        "ch_fx": {
+          "cutoff": 16000.0,
+          "res": 0.9
+        }
+      }
     },
     "goa_carnival": {
       "bpm": 144,
@@ -299,7 +467,35 @@
       "scale": "Harmonic_Minor",
       "swing": 0.5,
       "target_syncopation": 0.28,
-      "features": []
+      "features": [],
+      "preferred_progression_pool": [
+        "stadium_mixolydian_8bar",
+        "hypnotic_pedal_drone_8bar",
+        "euphoric_anthem_8bar"
+      ],
+      "bass_follow_mode": "OCTAVE_BOUNCE",
+      "acid_density": 0.55,
+      "rhythm_grid_filter": "ALL_HITS",
+      "harmonic_complexity": "PROGRESSIVE_SHIFT",
+      "init_patches": {
+        "ch_acid_main": {
+          "cutoff": 1200.0,
+          "res": 0.6,
+          "drive": 0.4
+        },
+        "ch_sub": {
+          "cutoff": 350.0,
+          "drive": 0.6
+        },
+        "ch_melody": {
+          "cutoff": 9000.0,
+          "width": 0.85
+        },
+        "ch_fx": {
+          "cutoff": 14000.0,
+          "res": 0.8
+        }
+      }
     }
   },
   "trajectory_rules": [

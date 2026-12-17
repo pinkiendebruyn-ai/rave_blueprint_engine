@@ -55,15 +55,15 @@ def on_button_click(tag, payload=None):
         return {"json": json_path, "mid": mid_path}
     if tag.startswith("preset_"):
         era = tag.replace("preset_", "")
-        presets = {
-            "proto_trance": ("F Minor", 140), "uk_hardcore": ("A Minor", 174),
-            "dark_jungle": ("D Minor", 174), "dutch_gabber": ("F Minor", 180),
-            "belgian_hoover": ("A Minor", 132), "detroit_acid": ("C Minor", 132),
-            "goa_carnival": ("D Minor", 150),
-        }
-        key, bpm = presets[era]
-        bp = build_blueprint(int(payload.get("total_bars", 64)), bpm=bpm)
-        return key, bpm
+        from engine.arranger import load_presets, resolve_progressions
+        preset = load_presets()[era]
+        total_bars = int(payload.get("total_bars", 64))
+        seed = int(payload.get("seed", 0))
+        bp = build_blueprint(total_bars, bpm=preset["bpm"], seed=seed, era=era)
+        opening, secondary = resolve_progressions(era, seed, preset["harmonic_complexity"])
+        return {"era": era, "bpm": preset["bpm"], "total_bars": total_bars,
+                "progression": opening, "secondary_progression": secondary,
+                "init_patches": preset["init_patches"]}
     # snapshot slots
     if tag.startswith("btn_save_"):
         return "saved:" + tag

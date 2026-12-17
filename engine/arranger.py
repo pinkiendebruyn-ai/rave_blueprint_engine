@@ -133,7 +133,7 @@ def build_arrangement(total_bars, bpm=170, seed=42):
 
 
 def build_blueprint(total_bars, bpm=170, seed=42, root_key="F Minor",
-                    default_scale="Minor_Pentatonic"):
+                    default_scale="Minor_Pentatonic", era=None):
     """Export the arrangement as a song_blueprint.json (v2.0) structure."""
     from . import harmony as h
     arrangement = build_arrangement(total_bars, bpm=bpm, seed=seed)
@@ -146,6 +146,12 @@ def build_blueprint(total_bars, bpm=170, seed=42, root_key="F Minor",
         channels.append(ch)
     # pattern bank: one pattern per channel (16 steps), drums use GM map
     pattern_bank = {}
+    if era is not None:
+        preset = load_presets()[era]
+        for key, patch in preset.get("init_patches", {}).items():
+            for ch in channels:
+                if ch["id"] == key:
+                    ch["init_patch"].update(patch)
     for ch in channels:
         cid = ch["id"]
         pid = "P_" + cid
@@ -215,6 +221,27 @@ def rhythm_grid_filter(step, grid_filter):
     if grid_filter == "NO_TRIPLETS":
         return step % 4 == 0
     raise ValueError("unknown Rhythm_Grid_Filter: %s" % grid_filter)
+
+
+def load_presets():
+    """Load era presets from configs/modal_rave_library.json."""
+    import os as _os
+    path = _os.path.join(_ROOT, "configs", "modal_rave_library.json")
+    with open(path) as f:
+        return json.load(f)["era_presets"]
+
+
+def resolve_progressions(era, seed=0, harmonic_complexity=None):
+    """Select the opening progression from the era's preferred_progression_pool
+    using the seed; switch to a secondary progression in Act II / Breakdowns
+    when harmonic_complexity is WUNDT_SWEET_SPOT or PROGRESSIVE_SHIFT."""
+    preset = load_presets()[era]
+    pool = preset["preferred_progression_pool"]
+    opening = pool[seed % len(pool)]
+    if harmonic_complexity in ("WUNDT_SWEET_SPOT", "PROGRESSIVE_SHIFT"):
+        secondary = pool[(seed + 1) % len(pool)]
+        return opening, secondary
+    return opening, None
 
 
 def cross_act_trajectory(arrangement):
