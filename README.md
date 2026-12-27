@@ -4,7 +4,7 @@
 
 `rave_blueprint_engine` is a lightweight, DAW-agnostic, seed-driven **Rave Arrangement Engine & Groovebox Console** whose entire user interface lives inside **LibreOffice Calc** (`Rave_Arrangement_Console.ods`).
 
-It pairs directly with **`lmms_custom` (v2.2.0-studio)**—or any standard MIDI DAW—through three zero-bloat outputs:
+It pairs directly with **`lmms_custom` (v2.2.1-studio)**—or any standard MIDI DAW—through three zero-bloat outputs:
 1. **Live Direct UDP MIDI Stream (`127.0.0.1:9900`):** Streams real-time notes, ratchets, pitch-bend dives, MIDI Clock (`0xF8`), and multi-CC performance macros straight into `lmms_custom`'s `UdpMidiBridge` with zero third-party kernel drivers.
 2. **Native Studio Blueprint (`song_blueprint.json` v2.0):** Materializes a complete project inside `lmms_custom` via **File → Import Rave Blueprint (.json)...** (`BlueprintImporter v2.0`), automatically instantiating your custom synths, Mixer FX chains, MPE pitch slides, arrangement markers, and native automation tracks.
 3. **Portable Standard MIDI (`output.mid`):** Exports multi-channel MIDI (`GM_CHANNEL_10` or `SPLIT_TRACKS_C5`) for dragging into any external DAW.
