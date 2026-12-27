@@ -132,6 +132,22 @@ python calc_ui/install_macro.py
 - StereoImager: low_width (CC 111), mid_width (CC 112), high_width (CC 113), mono_bass_hz (CC 114), haas_ms (CC 115), mix (CC 116)
 - TapeDelay: time_l (CC 117), time_r (CC 118), ping_pong (CC 119), feedback (CC 26), flutter (CC 27), tone_hz (CC 28), sat (CC 29), freeze (CC 30), mix (CC 31)
 
+### 6. Seed Pack Loader (configs/seed_pack/)
+
+A machine-readable seed pack lives in `configs/seed_pack/` and can be loaded into a copy of the registry (it never overwrites `configs/synth_registry.json`):
+
+- `headers.csv` — one row per preset (id, bpm, swing, bars, sec, scale, grid): `pt94`, `bb150`, `bel92`, `ac89`, `goa98`, `jng94`, `gab97`.
+- `details.csv` — layer rows joined to presets by `id`: chapter 4 `perc` rows (ch_drums, MIDI Ch 10, GM note:velocity pairs), chapter 5/6 synth rows (ch_acid_main, ch_acid_grimy, ch_sub, ch_rave_stab, ch_melody, ch_pads, ch_fx), chapter 7 mix_chain rows (bus FX, midi_ch 0), and chapter 8 reference rows.
+- `engine/seed_pack_loader.py` exposes `parse_kv`, `load_seed_pack`, and `compile_seed_pack`.
+- Compile (defaults: reads `configs/seed_pack/headers.csv`, `details.csv`, `configs/synth_registry.json`; writes `configs/seed_pack_compiled.json`):
+
+```bash
+python -c "from engine.seed_pack_loader import compile_seed_pack; compile_seed_pack()"
+# or via CLI: python engine/seed_pack_loader.py --out configs/seed_pack_compiled.json
+```
+
+`load_seed_pack` returns the registry dict with a `seed_presets` mapping (each preset with its `layers`) plus `dropdown_scales` and `dropdown_grids` derived from the CSVs. Unit tests: `python3 -m pytest tests/test_seed_pack.py`.
+
 ---
 
 ## 6. Troubleshooting
